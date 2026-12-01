@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
-MONTHLY_DIR = RAW_DIR / "monthly_clean"
+MONTHLY_DIR = RAW_DIR / "Clean_Dataset" / "CLEAN"
 PROC_DIR = ROOT / "data" / "processed"
 TABLES = ROOT / "tables"
 FIGURES = ROOT / "figures"

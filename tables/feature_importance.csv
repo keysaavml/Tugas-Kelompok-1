@@ -1,0 +1,98 @@
+fitur,importance,fitur_induk
+num__log_perkiraan_ongkir,0.13959764054677437,log_perkiraan_ongkir
+num__log_ongkir_per_kg,0.09956797132625832,log_ongkir_per_kg
+num__berat_per_item,0.08365142208803761,berat_per_item
+num__log_berat,0.07019335505625976,log_berat
+cat__metode_pembayaran_Saldo ShopeePay,0.06357706117024907,metode_pembayaran
+num__bulan,0.05673863013217375,bulan
+num__is_jawa,0.048417818027698685,is_jawa
+num__total_qty,0.0467241064672041,total_qty
+cat__metode_pembayaran_Online Payment,0.03635673088861095,metode_pembayaran
+cat__tier_kirim_Reguler (Cashless),0.03382529046895602,tier_kirim
+cat__kategori_utama_Rak / Rak Serbaguna,0.0296604243117795,kategori_utama
+cat__kategori_utama_Celengan,0.022052120898671423,kategori_utama
+cat__provinsi_JAWA BARAT,0.019042959216573754,provinsi
+cat__tier_kirim_Hemat Kargo,0.018910464439367572,tier_kirim
+cat__kategori_utama_Mangkok Sambal / Saus,0.014566372507687709,kategori_utama
+cat__kategori_utama_Aksesoris Pintu,0.013145230189558564,kategori_utama
+num__is_cod,0.012028298144873996,is_cod
+cat__metode_pembayaran_COD (Bayar di Tempat),0.011870740124929785,metode_pembayaran
+num__num_product_categories,0.011755030324723779,num_product_categories
+cat__kategori_utama_Pengolah Bumbu / Sayur,0.010381175716687958,kategori_utama
+cat__provinsi_DKI JAKARTA,0.009578544857255133,provinsi
+cat__provinsi_BANTEN,0.009564762739532556,provinsi
+cat__provinsi_JAWA TIMUR,0.008053780909590701,provinsi
+cat__metode_pembayaran_SPayLater,0.0070545047096034,metode_pembayaran
+cat__kategori_utama_Baskom / Mangkok Besar,0.006887496469055415,kategori_utama
+cat__kategori_utama_Other,0.006140752450239401,kategori_utama
+cat__provinsi_JAWA TENGAH,0.0056704893875498055,provinsi
+cat__kategori_utama_Lunch Box / Rantang,0.005209188477546851,kategori_utama
+cat__kategori_utama_Keranjang,0.0049015876615629865,kategori_utama
+cat__kategori_utama_Tempat Nasi,0.004649569963352865,kategori_utama
+cat__tier_kirim_Instant (Versi Lama),0.004540377051890365,tier_kirim
+cat__kategori_utama_Seal / Baut / Roof,0.004215728918550131,kategori_utama
+cat__kategori_utama_Saringan / Strainer,0.00404044706110607,kategori_utama
+cat__kategori_utama_Botol / Gelas / Mug,0.0038055498381091607,kategori_utama
+cat__kategori_utama_Nampan / Tray,0.0037108611775753877,kategori_utama
+cat__provinsi_KALIMANTAN SELATAN,0.003651083310523696,provinsi
+cat__metode_pembayaran_SeaBank Bayar Instan,0.0036095003545448413,metode_pembayaran
+cat__provinsi_BANGKA BELITUNG,0.0035061725900202155,provinsi
+cat__provinsi_SUMATERA SELATAN,0.003446795148246155,provinsi
+cat__tier_kirim_Kargo,0.003320361445388987,tier_kirim
+cat__metode_pembayaran_Indomaret/i.Saku,0.003315002746430648,metode_pembayaran
+cat__provinsi_SULAWESI SELATAN,0.0028063087027980307,provinsi
+cat__provinsi_SUMATERA BARAT,0.0024804770633964357,provinsi
+cat__tier_kirim_SPX Hemat,0.0023241946898055975,tier_kirim
+cat__provinsi_NANGGROE ACEH DARUSSALAM (NAD),0.002248689137153942,provinsi
+cat__provinsi_DI YOGYAKARTA,0.002167395315059181,provinsi
+cat__tier_kirim_Same Day,0.002018590568386377,tier_kirim
+cat__kategori_utama_Plastik / Wadah Plastik,0.0018781034524289822,kategori_utama
+cat__kategori_utama_Toples / Sealware,0.0018306207708565433,kategori_utama
+cat__provinsi_LAMPUNG,0.001741674772224155,provinsi
+cat__provinsi_KALIMANTAN TIMUR,0.0016209060916563458,provinsi
+cat__kategori_utama_Pisau / Alat Potong,0.0015475169228733512,kategori_utama
+cat__kategori_utama_Teko / Jug,0.0015155270587871245,kategori_utama
+cat__kategori_utama_Peralatan Makan,0.001510224906696992,kategori_utama
+cat__provinsi_JAMBI,0.0014893107622538974,provinsi
+cat__kategori_utama_Peralatan Kamar Mandi,0.0014339096377249897,kategori_utama
+cat__provinsi_RIAU,0.0014288461787131195,provinsi
+cat__provinsi_KALIMANTAN TENGAH,0.001378434091407407,provinsi
+cat__provinsi_BALI,0.0013024202027068139,provinsi
+cat__tier_kirim_Agen SPX Express,0.0012988513041240434,tier_kirim
+cat__metode_pembayaran_Kartu Kredit/Debit,0.001285660227387911,metode_pembayaran
+cat__provinsi_KALIMANTAN BARAT,0.0012090737290053528,provinsi
+cat__provinsi_SUMATERA UTARA,0.0012077356468544478,provinsi
+cat__provinsi_SULAWESI TENGAH,0.0011965015804807184,provinsi
+num__log_diskon,0.001136580010223804,log_diskon
+cat__metode_pembayaran_Alfamart/Alfamidi/Dan+Dan,0.0010765634513074417,metode_pembayaran
+cat__tier_kirim_SPX Standard,0.0010276990136732873,tier_kirim
+cat__provinsi_BENGKULU,0.0009074863249980408,provinsi
+cat__provinsi_NUSA TENGGARA BARAT (NTB),0.0008163821361360237,provinsi
+cat__kategori_utama_Bangku / Kursi Kecil,0.0007741456861987142,kategori_utama
+cat__kategori_utama_Perlengkapan Packing,0.0005912817453851397,kategori_utama
+cat__kategori_utama_Piring,0.0005481403106796994,kategori_utama
+num__ada_diskon,0.0005017465293829524,ada_diskon
+cat__kategori_utama_Gayung,0.00047258525253642453,kategori_utama
+cat__kategori_utama_Stempel / Alat Kantor,0.00044106591849439174,kategori_utama
+cat__kategori_utama_Aksesoris ID Card,0.0004337679624667388,kategori_utama
+cat__provinsi_KEPULAUAN RIAU,0.00036488106633878256,provinsi
+cat__kategori_utama_Aksesoris Mandi,0.00023834974207588238,kategori_utama
+cat__kategori_utama_Gantungan Baju / Hanger,0.00019636403681173335,kategori_utama
+cat__provinsi_SULAWESI UTARA,0.00015817687304151067,provinsi
+cat__kategori_utama_Cobek / Ulekan,0.00013540590883288434,kategori_utama
+cat__tier_kirim_infrequent_sklearn,9.746843278920748e-05,tier_kirim
+cat__kategori_utama_infrequent_sklearn,7.993025673899934e-05,kategori_utama
+cat__provinsi_MALUKU,5.404871319436291e-05,provinsi
+cat__tier_kirim_J&T Express,2.6457947916735907e-05,tier_kirim
+cat__provinsi_infrequent_sklearn,2.4249714955055314e-05,provinsi
+cat__provinsi_GORONTALO,1.9110226392939126e-05,provinsi
+cat__metode_pembayaran_Pembayaran dibebaskan,1.898582470370636e-05,metode_pembayaran
+cat__tier_kirim_Next Day,2.754787192372871e-06,tier_kirim
+cat__tier_kirim_SPX Express Point,0.0,tier_kirim
+cat__tier_kirim_JNE Reguler,0.0,tier_kirim
+cat__metode_pembayaran_infrequent_sklearn,0.0,metode_pembayaran
+cat__kategori_utama_Mangkok,0.0,kategori_utama
+cat__kategori_utama_Spatula,0.0,kategori_utama
+cat__provinsi_NUSA TENGGARA TIMUR (NTT),0.0,provinsi
+cat__provinsi_SULAWESI BARAT,0.0,provinsi
+cat__provinsi_SULAWESI TENGGARA,0.0,provinsi
