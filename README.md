@@ -9,14 +9,16 @@ Repositori ini memuat satu penelitian utuh yang menggabungkan Tugas 1 sampai Tug
 ## Anggota dan kontribusi
 | Nama | NIM | Kontribusi |
 |---|---|---|
-| Keysa Avmalia | 2410631250013 | Pemodelan (feature engineering, baseline, Random Forest, random seed), pengelolaan GitHub release, [ISI: kontribusi Tugas 4] |
-| Zahwa Lamini Arsyi Anjuni | 2410631250114 | Evaluasi temporal, error analysis per segmen, penilaian risiko, revisi Tugas 1 dan 2, draf artikel, [ISI: kontribusi Tugas 4] |
+| Keysa Avmalia | 2410631250013 | Pemodelan (feature engineering, baseline, Random Forest, random seed), pengelolaan GitHub release, `run_all.py` dan dokumentasi repositori |
+| Zahwa Lamini Arsyi Anjuni | 2410631250114 | Evaluasi temporal, error analysis per segmen, penilaian risiko, revisi Tugas 1 dan 2, draf artikel |
+
+Rincian kontribusi dan refleksi Tugas 4 ada pada `docs/milestones/tugas-4/Refleksi_KeysaZahwa.pdf`.
 
 ## Ringkasan
 Model klasifikasi untuk memprediksi apakah pesanan berakhir Batal (1) atau Selesai (0) pada 20.598 pesanan berstatus akhir pasti (2.830 batal, 13,74%).
 Data dibagi menurut waktu: latih (Des 2023–Mar 2025), validasi (Apr–Jul 2025), uji (Agu–Nov 2025).
 
-Hasil pada data uji (n = 4.159):
+Hasil pada data uji (n = 4.159), sesuai laporan Tugas 3:
 
 | Model | PR-AUC | ROC-AUC |
 |---|---|---|
@@ -25,7 +27,7 @@ Hasil pada data uji (n = 4.159):
 | Random Forest (ambang 0,53) | 0,213 | 0,679 |
 
 Random Forest pada ambang 0,53: precision 19,8%, recall 47,8%, F1 0,280.
-Angka lengkap ada di `tables/metrik_model.csv`.
+Nilai dari lari ulang kode ini tersimpan di `tables/metrik_model.csv`; perbandingannya dengan angka di atas dibahas pada laporan reproduksibilitas (`docs/milestones/tugas-4/`).
 
 ## Keterbatasan
 - Kemampuan prediksi tergolong sedang; precision rendah (sekitar 1 dari 5 pesanan yang ditandai benar-benar batal).
@@ -34,9 +36,9 @@ Angka lengkap ada di `tables/metrik_model.csv`.
 - Data berasal dari satu sumber publik (Kaggle) dan tidak mencakup alasan pembatalan oleh pembeli setelah pesanan dibuat.
 
 ## Persyaratan
-- Python 3.13 (diuji pada Windows; [ISI: OS lain bila diuji])
-- Dependensi pada `requirements.txt` (pandas, numpy, scikit-learn, matplotlib, openpyxl)
-- Perkiraan waktu menjalankan seluruh alur: [ISI: menit] pada [ISI: spesifikasi komputer]
+- Python 3.13 (diuji dengan Python 3.13.7 pada Windows 11)
+- Dependensi pada `requirements.txt` (pandas, numpy, scikit-learn, matplotlib, openpyxl; versi dikunci)
+- Perkiraan waktu menjalankan seluruh alur: sekitar 1,5 menit (96,7 detik pada lari awal)
 
 ## Instalasi dan cara menjalankan
 ```bash
@@ -51,20 +53,22 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/run_all.py
 ```
+Bila di Windows aktivasi venv gagal dengan pesan *running scripts is disabled on this system*, jalankan dulu `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` pada jendela PowerShell yang sama (hanya berlaku untuk jendela itu).
+
 `run_all.py` menjalankan tahap 01 sampai 08 berurutan dan berhenti bila ada tahap yang gagal. Semua skrip dijalankan dari folder utama repositori dan memakai path relatif. Random seed: 42.
 
 | Tahap | Skrip | Keterangan | Keluaran utama |
 |---|---|---|---|
-| 01 | `src/01_akuisisi.py` | Pencatatan akuisisi data | `tables/akuisisi_log.csv` |
-| 02 | `src/02_integrasi.py` | Penggabungan berkas bulanan | `data/raw/all_months_clean.csv` |
-| 03 | `src/03_profiling.py` | Profil data (null, duplikat, outlier, kebocoran) | `tables/profil_*.csv` |
-| 04 | `src/04_cleaning.py` | Pembersihan dan fitur turunan | `data/processed/ecom_clean.csv` |
+| 01 | `src/01_akuisisi.py` | Mencatat akuisisi data (sumber, lisensi, SHA-256, ukuran, rentang tanggal); data mentah dikunci read-only | `tables/akuisisi_log.csv` |
+| 02 | `src/02_integrasi.py` | Membandingkan 24 berkas bulanan dengan CSV gabungan dan memeriksa perubahan skema | `tables/integrasi_cek_baris.csv`, `tables/integrasi_skema.csv` |
+| 03 | `src/03_profiling.py` | Profil data (null, duplikat, label, logika, outlier, kebocoran) | `tables/profil_*.csv` |
+| 04 | `src/04_cleaning.py` | Pembersihan dan fitur turunan | `data/processed/ecom_clean.csv`, `tables/catatan_cleaning.csv` |
 | 05 | `src/05_eda.py` | Analisis eksploratif | `tables/eda_*.csv`, `figures/01`–`08` |
-| 06 | `src/06_modeling.py` | Pemodelan, pemilihan ambang | `tables/prediksi_validasi_uji.csv`, `feature_importance*.csv` |
+| 06 | `src/06_modeling.py` | Pemodelan, pemilihan ambang | `tables/prediksi_validasi_uji.csv`, `tables/feature_importance*.csv` |
 | 07 | `src/07_evaluasi_risiko.py` | Evaluasi data uji, error analysis | `tables/metrik_model.csv`, `figures/09`–`13` |
 | 08 | `src/08_stabilitas_segmen.py` | Stabilitas bulanan dan FPR per segmen | `tables/stabilitas_bulanan.csv`, `figures/14`–`16` |
 
-Hasil yang diharapkan setelah dijalankan: 20.598 pesanan terpakai, ambang terpilih 0,53, dan metrik data uji seperti pada tabel Ringkasan. Bila ada selisih, lihat `docs/laporan_reproduksibilitas`.
+Data mentah `data/raw/all_months_clean.csv` diunduh manual dari Kaggle (bukan dihasilkan skrip) dan sudah disertakan di repositori; berkas bulanan ada di `data/raw/Clean_Dataset/CLEAN/`.
 
 ## Struktur repositori
 ```
@@ -74,22 +78,21 @@ Hasil yang diharapkan setelah dijalankan: 20.598 pesanan terpakai, ambang terpil
 ├── requirements.txt
 ├── article/                     sumber dan PDF artikel jurnal
 ├── data/
-│   ├── raw/                     data mentah dan hasil integrasi
+│   ├── raw/                     data mentah (CSV gabungan, berkas bulanan)
 │   └── processed/               data bersih (ecom_clean.csv)
-├── src/                         kode (01–08, run_all.py, modeling_utils.py)
+├── src/                         kode (01–08, run_all.py, modeling_utils.py, config.py)
 ├── tables/                      tabel hasil
 ├── figures/                     gambar hasil
 ├── docs/
 │   ├── akuisisi_log.md, catatan_cleaning.md, kamus_data.md
-│   ├── laporan_reproduksibilitas.*
-│   └── milestones/              tugas-1, tugas-2, tugas-3 (laporan dan catatan)
+│   └── milestones/              tugas-1, tugas-2, tugas-3, tugas-4 (laporan, catatan, reproduksibilitas, refleksi)
 └── presentation/                Presentasi_Kelompok5.pdf
 ```
 
 ## Ketersediaan data dan kode
-**Data.** Data mentah bersumber dari dataset publik BakiTacos (2025), *Indonesia E-Commerce Sales & Shipping 2023–2025*, Kaggle: https://www.kaggle.com/datasets/bakitacos/indonesia-e-commerce-sales-and-shipping-20232025. Lisensi dan ketentuan penggunaan data mengikuti halaman dataset tersebut ([ISI: lisensi yang tertera di Kaggle]). Salinan data mentah, data bersih, dan kamus data (`docs/kamus_data.md`) disertakan di repositori ini; tanggal dan cara akuisisi tercatat pada `docs/akuisisi_log.md`.
+**Data.** Data mentah bersumber dari dataset publik BakiTacos (2025), *Indonesia E-Commerce Sales & Shipping 2023–2025*, Kaggle: https://www.kaggle.com/datasets/bakitacos/indonesia-e-commerce-sales-and-shipping-20232025. Dataset berlisensi CC BY-SA 4.0, sehingga salinan data dan turunannya di repositori ini juga dibagikan dengan lisensi CC BY-SA 4.0 dan wajib mencantumkan atribusi kepada BakiTacos (2025). Kamus data tersedia pada `docs/kamus_data.md`; tanggal akses (6 September 2026), cara akuisisi, dan SHA-256 berkas tercatat pada `docs/akuisisi_log.md`.
 
-**Kode.** Seluruh kode, tabel, dan gambar tersedia di https://github.com/keysaavml/Tugas-Kelompok-1 di bawah lisensi pada berkas `LICENSE`. Versi yang dirujuk artikel adalah release `final`.
+**Kode.** Seluruh kode, tabel, dan gambar tersedia di https://github.com/keysaavml/Tugas-Kelompok-1. Kode berlisensi sesuai berkas `LICENSE`; data dan turunannya mengikuti CC BY-SA 4.0 sebagaimana dijelaskan di atas. Versi yang dirujuk artikel adalah release `final`.
 
 ## Release
 - Tugas 1: https://github.com/keysaavml/Tugas-Kelompok-1/releases/tag/tugas-1
